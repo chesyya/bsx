@@ -1,0 +1,14 @@
+{
+	"name": "root-test-package",
+	"publisher": "joaomoreno",
+	"version": "1.0.0",
+	"engines": {
+		"baosky": "*"
+	},
+	"dependencies": {
+		"real": "*"
+	},
+	"devDependencies": {
+		"fake": "*"
+	}
+}

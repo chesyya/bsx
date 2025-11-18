@@ -1,0 +1,8 @@
+node_modules/
+lib/
+dist/
+npm-debug.log
+!src/test/**/node_modules
+*.lock
+temp
+test-server
