@@ -4,6 +4,7 @@ import { packageCommand, ls, Targets, generateManifest, verifySignature } from '
 import { publish, unpublish } from './publish';
 import { show } from './show';
 import { search } from './search';
+import { checkCompatibility } from './check-compatibility';
 // import { listPublishers, deletePublisher, loginPublisher, logoutPublisher, verifyPat } from './store';
 import { getLatestVersion } from './npm';
 import { CancellationToken, log } from './util';
@@ -397,6 +398,22 @@ module.exports = function (argv: string[]): void {
 		.option('--stats', 'Shows extensions rating and download count', false)
 		.option('-p, --pagesize [value]', 'Number of results to return', '100')
 		.action((text, { json, pagesize, stats }) => main(search(text, json, parseInt(pagesize), stats)));
+
+	program
+		.command('check-compatibility')
+		.description('Check plugin API compatibility with IDE')
+		.requiredOption('--ide-api <path>', 'Path to the current IDE API manifest JSON file')
+		.option('--plugin-manifest <path>', 'Path to the plugin API manifest JSON file (defaults to ./plugin-api-manifest.json)')
+		.option('--plugin-usage <path>', 'Path to the plugin API usage JSON file (defaults to ./plugin-api-usage.json)')
+		.option('--json', 'Output results in json format', false)
+		.action(({ ideApi, pluginManifest, pluginUsage, json }) =>
+			main(checkCompatibility({
+				currentIdeApiPath: ideApi,
+				pluginApiManifestPath: pluginManifest,
+				pluginApiUsagePath: pluginUsage,
+				json
+			}))
+		);
 
 	program.on('command:*', ([cmd]: string) => {
 		if (cmd === 'create-publisher') {
